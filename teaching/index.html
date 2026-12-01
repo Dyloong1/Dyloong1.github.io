@@ -29,6 +29,32 @@
   <!-- Styles (shared with the main site) -->
   <link rel="stylesheet" href="../css/style.css?v=16">
   <style>
+    /* Teaching page has more nav items than the homepage: keep them on one line */
+    .nav__links { gap: 1.1rem; }
+    .nav__links a { font-size: 0.95rem; white-space: nowrap; }
+    @media (max-width: 1100px) {
+      .nav__toggle { display: flex; }
+      .nav__links {
+        position: absolute;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: var(--menu-bg);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 0;
+        gap: 0;
+        border-bottom: 1px solid var(--border-light);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, padding 0.35s ease;
+      }
+      .nav__links.open { max-height: 640px; padding: 0.75rem 0; }
+      .nav__links li { text-align: center; }
+      .nav__links a { display: block; padding: 0.6rem 2rem; font-size: 1.05rem; }
+      .nav__links a::after { display: none; }
+    }
     .page-header {
       margin-top: var(--nav-height);
       padding: clamp(64px, 8vh, 96px) 2rem clamp(32px, 4vh, 48px);
@@ -67,7 +93,8 @@
       margin-top: 0.75rem;
     }
 
-    .card ol {
+    .card ol,
+    .card ul {
       padding-left: 1.4rem;
       margin-top: 0.35rem;
     }
@@ -135,6 +162,11 @@
         <li><a href="#goals">Goals</a></li>
         <li><a href="#design">Course Design</a></li>
         <li><a href="#syllabus">Syllabus Review</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#discussion">Discussion</a></li>
+        <li><a href="#best-worst">Best/Worst</a></li>
+        <li><a href="#clt">CLT</a></li>
+        <li><a href="#diy-eval">Mid-Term Eval</a></li>
       </ul>
     </div>
   </nav>
@@ -265,6 +297,112 @@
     </div>
   </section>
 
+  <!-- Teaching Demonstration -->
+  <section class="section section--alt" id="demo">
+    <div class="section__inner">
+      <h2 class="section__title">Teaching Demonstration</h2>
+      <p class="section__subtitle">Topic: Implementing Collaborative Learning (<em>Engaged Teaching</em>, Chapter 12) · AHE 603 · November 3, 2026</p>
+      <div class="card">
+        <h3>Recording</h3>
+        <p><a href="https://alabama.app.box.com/s/kfyqqphl3n4pno12zv3djwki6aoydq3w/folder/432322557049" target="_blank" rel="noopener">Watch the recording on UA Box</a> (UA login required)</p>
+        <h3>Design</h3>
+        <p>My main design idea for this demonstration was to plant clues and hooks.</p>
+        <h3>Reflection</h3>
+        <p>The timing and pacing of the slides could be controlled more precisely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discussion Protocol -->
+  <section class="section" id="discussion">
+    <div class="section__inner">
+      <h2 class="section__title">Discussion Protocol</h2>
+      <p class="section__subtitle">Course: Algorithms</p>
+      <div class="card">
+        <h3>Discussion question</h3>
+        <p>In the age of AI, do we still need to write algorithms by hand?</p>
+        <h3>Why this question</h3>
+        <p>Students are very curious about this question. It is a thin layer of paper between students and teachers that nobody pokes through, and it is the point students are most concerned about. It also confuses many teachers. Many teachers do not know what the core meaning of teaching this material is in the age of AI, but they keep the requirement because it is part of their teaching duties.</p>
+        <h3>Goal</h3>
+        <p>Students form their own answer to the question, and leave with a clear, high-level motivation for why they are learning algorithms in this course.</p>
+        <h3>Angles I want to raise</h3>
+        <ol>
+          <li><strong>Understanding the knowledge.</strong> We can see natural language as another programming language. By understanding the problem itself and designing good algorithms from a high level, we can help AI reach higher accuracy.</li>
+          <li><strong>Human in the loop.</strong> In long rollouts, performance analysis is still needed, which means we may also need a human-in-the-loop process. Only if we understand the algorithms can we give key help when an AI agent cannot keep moving forward on its own.</li>
+        </ol>
+        <h3>Plan</h3>
+        <ol>
+          <li><strong>Open the question.</strong> I ask the question directly and take a quick show of hands: yes, no, or not sure.</li>
+          <li><strong>A concrete case.</strong> Students give a real-life problem described in natural language to an AI tool, for example one where a greedy choice looks right. They then check the answer themselves: Is it optimal? If not, can they find a counterexample? What is its time complexity?</li>
+          <li><strong>Small groups.</strong> In groups of three (the same diverse groups as in my collaborative learning activity), students discuss the two angles above and connect them to the case they just checked.</li>
+          <li><strong>Share.</strong> Each group shares one point it agrees on and one question it still has. Every student is welcome to express their own view; there is no single right answer.</li>
+          <li><strong>Wrap up.</strong> I return to the high level: understanding a problem from first principles, designing the algorithm, and analyzing its performance are what let us use AI well, not compete with it.</li>
+        </ol>
+        <h3>If things go differently</h3>
+        <ul>
+          <li><strong>No one speaks.</strong> Students first write down one sentence on their own, then talk in their group of three before speaking to the whole class. This is easier for more introverted students.</li>
+          <li><strong>One student dominates.</strong> Each member of a group speaks once before anyone speaks twice, and the group rotates who reports.</li>
+          <li><strong>“AI can do it all, so this course is useless.”</strong> I bring the discussion back to the concrete case: could you tell whether the AI’s answer was wrong, and why?</li>
+        </ul>
+        <h3>Grading</h3>
+        <p>Participation only, as in my collaborative learning activity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best of Times / Worst of Times -->
+  <section class="section section--alt" id="best-worst">
+    <div class="section__inner">
+      <h2 class="section__title">Best of Times/Worst of Times</h2>
+      <p class="section__subtitle">My experience with collaborative learning</p>
+      <div class="card">
+        <h3>The best of times</h3>
+        <p>In my experience, good collaborative learning starts with a good task, with a grading scheme the teacher has designed carefully. It does not overlook any individual’s effort, and it also takes the teamwork itself into account. Second, the work is very meaningful and valuable. This matters even more in the age of AI. Many small tasks no longer need to be done by teammates and can be handed directly to an agent, so the purpose of teamwork becomes more critical. We need to keep finding the real value of doing teamwork projects in this era.</p>
+        <h3>The worst of times</h3>
+        <p>For me, bad collaborative learning is, first, when team members can slack off freely. Second, when the task is so simple that one person could complete it alone, so the division of work in the team feels forced.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collaborative Learning Technique Template -->
+  <section class="section" id="clt">
+    <div class="section__inner">
+      <h2 class="section__title">Collaborative Learning Technique Template</h2>
+      <p class="section__subtitle">Course: Algorithms</p>
+      <div class="card">
+        <h3>Group size</h3>
+        <p>Three students.</p>
+        <h3>Task</h3>
+        <p>Each student explains a classic algorithm to the other two, covering the problem itself, the solution approach, and rough pseudocode.</p>
+        <h3>Forming groups</h3>
+        <p>The three students can come from completely different backgrounds. For diversity, I do not put acquaintances in the same group.</p>
+        <h3>Grading</h3>
+        <p>Participation only. This makes the activity easier and more suitable for a diverse group, since some students may be less skilled or more introverted.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIY Mid-Term Teaching Evaluation -->
+  <section class="section section--alt" id="diy-eval">
+    <div class="section__inner">
+      <h2 class="section__title">DIY Mid-Term Teaching Evaluation</h2>
+      <p class="section__subtitle">Course: Algorithms</p>
+      <div class="card">
+        <h3>Questions</h3>
+        <ol>
+          <li>Is the pace too fast or too slow?</li>
+          <li>Which part is the most difficult?</li>
+          <li>What needs a focused review?</li>
+          <li>Should there be more coding practice?</li>
+          <li>Should there be more examples for difficult problems?</li>
+          <li>Even with AI assistance, what is still hard to understand?</li>
+        </ol>
+        <h3>How I will respond</h3>
+        <p>For example, I will add more examples, adjust the pace, and explain the difficult parts in more depth.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- Contact / Footer -->
   <footer class="footer" id="contact">
     <div class="footer__inner">
@@ -276,7 +414,7 @@
         <a href="https://scholar.google.com/citations?user=GsTyeUMAAAAJ&hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="ai ai-google-scholar"></i></a>
         <a href="https://www.linkedin.com/in/yilong-dai-41489524a" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
       </div>
-      <p class="footer__updated">Last updated: October 2026</p>
+      <p class="footer__updated">Last updated: December 2026</p>
     </div>
   </footer>
 
