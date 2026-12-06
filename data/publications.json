@@ -203,18 +203,5 @@
     },
     "thumbnail": "assets/images/pub-thumbnails/govig.webp",
     "abstract": "We introduce Goal-Conditioned Visual Navigation Instruction Generation (GoViG), a new task that aims to autonomously generate precise and contextually coherent navigation instructions solely from egocentric visual observations of initial and goal states. Our method decomposes this into two subtasks: visual forecasting, which predicts intermediate visual states; and instruction generation, which synthesizes linguistically coherent instructions grounded in both observed and anticipated visuals. These subtasks are integrated within an autoregressive multimodal large language model trained with tailored objectives."
-  },
-  {
-    "title": "CogniPair: From LLM Chatbots to Conscious AI Agents — GNWT-Based Multi-Agent Digital Twins for Social Pairing",
-    "authors": "W Ye, S Chen, Y Wang, S He, B Tian, G Sun, Z Wang, Z Wang, Y He, ...",
-    "venue": "arXiv",
-    "venueType": "preprint",
-    "year": 2025,
-    "tags": ["LLM"],
-    "links": {
-      "arxiv": "https://arxiv.org/abs/2506.03543"
-    },
-    "thumbnail": "assets/images/pub-thumbnails/cognipair.webp",
-    "abstract": "Current large language model agents lack authentic human psychological processes necessary for genuine digital twins and social AI applications. We present a computational implementation of Global Workspace Theory that integrates human cognitive architecture principles into LLM agents, creating specialized sub-agents for emotion, memory, social norms, planning, and goal-tracking coordinated through a global workspace mechanism. The CogniPair platform enables digital twins to engage in realistic simulated dating interactions and job interviews. Validation demonstrates 72% correlation with human attraction patterns and 77.8% match prediction accuracy."
   }
 ]
