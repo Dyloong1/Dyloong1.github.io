@@ -714,18 +714,6 @@ button:focus-visible {
   gap: 1.25rem;
 }
 
-/* On wide screens the heading and filters stay on the shared column while the
-   card grid breaks out symmetrically to 90% of the window, so long titles wrap
-   less. Below 1440px the overhang would be too small to read as intentional,
-   so the grid lines up with the column instead. */
-@media (min-width: 1440px) {
-  .pub-list {
-    --pub-width: min(90vw, 1440px);
-    width: var(--pub-width);
-    margin-left: calc((100% - var(--pub-width)) / 2);
-  }
-}
-
 .pub-card {
   display: flex;
   flex-direction: column;

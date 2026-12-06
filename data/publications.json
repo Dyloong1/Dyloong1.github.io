@@ -94,6 +94,37 @@
     "abstract": "Designing inclusive cycling infrastructure requires balancing competing needs of diverse user groups, yet designers often struggle to anticipate how different cyclists experience the same street. We present StreetDesignAI, an interactive system that enables designers to ground evaluation in street context through imagery and map data, receive parallel feedback from cyclist personas spanning confident to cautious users, and iteratively modify designs while surfacing conflicts across perspectives. A within-subjects study with 26 transportation professionals demonstrates that structured multi-perspective feedback significantly improves designers' understanding of diverse user perspectives."
   },
   {
+    "title": "PhysDial: Adapting Pretrained Video Models for PDE Simulation under Changing Physical Conditions",
+    "authors": "Y Dai, Y Sun, S Chen, J Gong, X Jia, R Yu",
+    "venue": "arXiv",
+    "venueType": "preprint",
+    "year": 2026,
+    "tags": [
+      "Physics-Informed ML"
+    ],
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2611.23498",
+      "code": "https://github.com/Dyloong1/PhysDial"
+    },
+    "thumbnail": "assets/images/pub-thumbnails/physdial.webp",
+    "abstract": "Simulating how physical systems respond to changing conditions is central to control, design, and scenario studies. To our knowledge, prior PDE foundation models have not been trained or evaluated on changes within trajectories. Our counterfactual test measures how far predictions move toward a changed solver branch from the same state. Models trained on fixed conditions follow changes only partly. A PDE foundation model given a condition input after pretraining barely responds. PhysDial adapts a pretrained video diffusion transformer to eight two-dimensional PDE families. Coefficients enter with the noise level, condition fields as reference frames, and equation text as a prompt. In Kolmogorov flow, switches within trajectories account for about 5% of the training samples. At matched compute, they halve the error after a change in forcing wavenumber or amplitude. A few trajectories at new amplitudes more than halve extrapolation error. Without physics pretraining, PhysDial matches or exceeds PDE foundation models under training conditions on two turbulent flows. At step 64 on the Kolmogorov test split, PhysDial has 1.07 times the solver's small-scale energy and Walrus 7.1 times. Our experiments suggest that a learned simulator uses a condition only as far as its training data make that condition necessary for prediction. Learning from trajectories that diverge under intervention can help scientific simulators predict what would happen if a system's forcing or parameters changed."
+  },
+  {
+    "title": "Staying on the Attractor: Supervising Neural Surrogates of 3D Turbulence Where They Leave It",
+    "authors": "Y Dai, S Mitra, R Patel, Y Sun, S Chen, J Gong, S Mittal, S Rahimi, X Jia, R Yu",
+    "venue": "arXiv",
+    "venueType": "preprint",
+    "year": 2026,
+    "tags": [
+      "Physics-Informed ML"
+    ],
+    "links": {
+      "arxiv": "https://arxiv.org/abs/2609.32864"
+    },
+    "thumbnail": "assets/images/pub-thumbnails/oas.webp",
+    "abstract": "Neural surrogates are trained to predict 3D turbulent flows in place of direct numerical simulation (DNS). For chaotic flows, the goal is short-term pointwise accuracy followed by long-term physical and statistical fidelity. However, small prediction errors can carry a surrogate away from the flow's attractor. Off-attractor states are poorly represented in training data, leaving their evolution weakly constrained. The learned dynamics can then amplify deviations and lead to blow-up, freezing, or statistical drift. We propose off-attractor supervision (OAS) to supervise neural surrogates where they leave the attractor. OAS teaches the model how the true Navier-Stokes dynamics would evolve from these states. Each selected state is paired with its own future computed by DNS. Three generators select a few hundred states for relabeling. The first collects states from the surrogate's own rollouts. The second uses surrogate attacks to target freezing, excessive amplification, and violations of incompressibility and energy balance. The third perturbs training states along an amplified direction and a strongly damped random direction of the dynamics. All attacks run on the surrogate alone, and DNS relabeling is performed offline once per selected state. Experiments on 128^3 turbulence show that OAS increases the median time to failure from 21 to 721 steps. The compared baselines achieve medians of at most 110 steps, and the advantage holds across training seeds. OAS also achieves the lowest pointwise error at step 15 and the best long-horizon statistics among the compared methods. OAS integrates physical models into neural simulation by extending supervision from fixed reference trajectories to states where the surrogate is likely to fail. This principle can guide the development of more reliable scientific surrogates when deployment takes models beyond the coverage of their training data."
+  },
+  {
     "title": "PEST: Physics-Enhanced Swin Transformer for 3D Turbulence Simulation",
     "authors": "Y Dai, S Chen, X Jia, P Givi, R Yu",
     "venue": "arXiv",
