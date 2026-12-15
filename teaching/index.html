@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Teaching Portfolio — Yilong Dai</title>
-  <meta name="description" content="Teaching portfolio of Yilong Dai, PhD student in Computer Science at the University of Alabama: teaching philosophy, PCK, learning goals, course design for Algorithms, and a syllabus review.">
+  <meta name="description" content="Teaching portfolio of Yilong Dai, PhD student in Computer Science at the University of Alabama: teaching philosophy, a recorded teaching demonstration, an undergraduate Algorithms course, and a sample syllabus for a graduate course in Physics-Informed AI.">
   <meta name="author" content="Yilong Dai">
 
   <!-- Fonts -->
@@ -29,10 +29,8 @@
   <!-- Styles (shared with the main site) -->
   <link rel="stylesheet" href="../css/style.css?v=18">
   <style>
-    /* Teaching page has more nav items than the homepage: keep them on one line */
-    .nav__links { gap: 1.1rem; }
-    .nav__links a { font-size: 0.95rem; white-space: nowrap; }
-    @media (max-width: 1100px) {
+    .nav__links a { white-space: nowrap; }
+    @media (max-width: 760px) {
       .nav__toggle { display: flex; }
       .nav__links {
         position: absolute;
@@ -50,12 +48,132 @@
         overflow: hidden;
         transition: max-height 0.35s ease, padding 0.35s ease;
       }
-      .nav__links.open { max-height: 640px; padding: 0.75rem 0; }
+      .nav__links.open { max-height: 400px; padding: 0.75rem 0; }
       .nav__links li { text-align: center; }
       .nav__links a { display: block; padding: 0.6rem 2rem; font-size: 1.05rem; }
       .nav__links a::after { display: none; }
     }
+
+    /* Header */
+    .page-header {
+      margin-top: var(--nav-height);
+      padding: clamp(64px, 8vh, 96px) 2rem clamp(32px, 4vh, 48px);
+    }
     .page-header .avatar { width: 200px; height: 200px; }
+    .page-header__text { flex: 1; min-width: 0; }
+    @media (max-width: 640px) {
+      .page-header .avatar { width: 170px; height: 170px; }
+      .page-header__text { align-self: stretch; }
+      .page-header .hero__tags { justify-content: flex-start; }
+    }
+
+    /* At-a-glance cards */
+    .glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2.25rem; }
+    .glance a {
+      display: flex; gap: 0.9rem; align-items: flex-start;
+      padding: 1.1rem 1.2rem; border: 1px solid var(--border-light); border-radius: 8px;
+      background: var(--surface); color: var(--text); text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .glance a:hover, .glance a:focus-visible { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+    .glance i { font-size: 1.35rem; color: var(--accent); width: 1.6rem; text-align: center; margin-top: 0.2rem; }
+    .glance strong { display: block; font-size: 1.15rem; line-height: 1.3; }
+    .glance span { display: block; color: var(--text-secondary); font-size: 0.98rem; line-height: 1.45; margin-top: 0.15rem; }
+
+    /* Cards */
+    .card {
+      background: var(--bg);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .card h3 {
+      font-family: var(--font-body);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+      margin-top: 1.25rem;
+    }
+    .card h3:first-child { margin-top: 0; }
+    .card p { margin-top: 0.35rem; }
+    .card p:first-child { margin-top: 0; }
+    .card p + p { margin-top: 0.75rem; }
+    .card ol, .card ul { padding-left: 1.4rem; margin-top: 0.35rem; }
+    .card ol:first-child, .card ul:first-child { margin-top: 0; }
+    .card li { margin-bottom: 0.6rem; }
+    .card li:last-child { margin-bottom: 0; }
+    .card .note { color: var(--text-secondary); font-size: 0.98rem; }
+
+    /* Part banners */
+    .part { padding: clamp(3rem, 6vh, 4.5rem) 2rem clamp(2rem, 4vh, 3rem); background: var(--tag-bg); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); }
+    .part__eyebrow { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+    .part__title { font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 2.7rem); font-weight: 700; line-height: 1.2; margin-top: 0.35rem; color: var(--text); }
+    .part__lead { font-size: 1.15rem; line-height: 1.65; margin-top: 0.75rem; max-width: 52rem; }
+    .part .hero__tags { margin-top: 1rem; }
+
+    /* Algorithms roadmap */
+    .roadmap { list-style: none; padding: 0 !important; margin: 0.6rem 0 0.4rem !important; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.4rem; counter-reset: step; }
+    .roadmap li { position: relative; margin: 0 !important; padding: 0.9rem 0.8rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); border-top: 3px solid var(--accent); counter-increment: step; }
+    .roadmap li.is-warning { border-top-color: var(--accent-warm); }
+    .roadmap li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--accent-solid); color: #fff; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .roadmap li.is-warning::before { background: var(--accent-warm); }
+    .roadmap li:not(:last-child)::after { content: "\2192"; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%); color: var(--text-secondary); font-size: 1.1rem; }
+    .roadmap strong { display: block; line-height: 1.3; }
+    .roadmap span { display: block; color: var(--text-secondary); font-size: 0.95rem; line-height: 1.4; margin-top: 0.2rem; }
+    @media (max-width: 900px) {
+      .roadmap { grid-template-columns: 1fr; gap: 1.1rem; }
+      .roadmap li:not(:last-child)::after { content: "\2193"; right: auto; left: 1.4rem; top: auto; bottom: -1.15rem; transform: none; }
+    }
+
+    /* Course timeline */
+    .cline { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 0.35rem; margin-top: 0.6rem; }
+    .cline__week { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-secondary); text-align: center; }
+    .cline__module { border-radius: 6px; padding: 0.6rem 0.55rem; background: var(--tag-bg); border-left: 3px solid var(--accent); font-size: 0.95rem; line-height: 1.3; }
+    .cline__module.alt { border-left-color: var(--accent-warm); }
+    .cline__module small { display: block; font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-secondary); margin-bottom: 0.15rem; }
+    .cline__mark { font-size: 0.82rem; color: var(--text-secondary); text-align: center; line-height: 1.25; }
+    .cline__mark i { display: block; color: var(--accent-warm); margin-bottom: 0.15rem; }
+    @media (max-width: 760px) {
+      .cline { grid-template-columns: 1fr; }
+      .cline__week, .cline__mark { display: none; }
+      .cline__module { grid-column: auto !important; }
+    }
+
+    .schedule { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 1rem; }
+    .schedule th, .schedule td { text-align: left; vertical-align: top; padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--border-light); }
+    .schedule th { font-weight: 600; color: var(--text-secondary); font-size: 0.92rem; }
+    .schedule td:first-child { font-family: var(--font-mono); font-size: 0.85rem; white-space: nowrap; color: var(--text-secondary); }
+    .schedule tr.is-milestone td { background: var(--surface); }
+    .schedule .mod { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); display: block; }
+    .table-wrap { overflow-x: auto; }
+
+    /* Assessment bar */
+    .weights { display: flex; height: 2.6rem; border-radius: 8px; overflow: hidden; margin: 0.6rem 0 0.9rem; }
+    .weights div { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+    .w-project { background: #0969da; }
+    .w-labs { background: #54aeff; color: #0a2540 !important; }
+    .w-exam { background: #bf8700; }
+    .w-critique { background: #6e7781; }
+    .legend { list-style: none; padding: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem 1.25rem; }
+    .legend li { margin: 0 !important; padding-left: 1.4rem; position: relative; }
+    .legend li::before { content: ""; position: absolute; left: 0; top: 0.4rem; width: 0.85rem; height: 0.85rem; border-radius: 3px; }
+    .legend li.l-project::before { background: #0969da; }
+    .legend li.l-labs::before { background: #54aeff; }
+    .legend li.l-exam::before { background: #bf8700; }
+    .legend li.l-critique::before { background: #6e7781; }
+    .legend span { display: block; color: var(--text-secondary); font-size: 0.95rem; }
+
+    /* Learning environment cards */
+    .ple-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.9rem; }
+    .ple-grid div { padding: 1rem 1.1rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border-light); }
+    .ple-grid .fas { color: var(--accent); font-size: 1.2rem; }
+    .ple-grid strong { display: block; margin-top: 0.4rem; }
+    .ple-grid p { color: var(--text-secondary); font-size: 0.98rem; line-height: 1.5; margin-top: 0.2rem !important; }
+
+    /* Demo */
+    .demo-video { display: block; width: 100%; height: auto; margin: 0.35rem 0 1.25rem; border-radius: 8px; background: #000; }
     .slide-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 0.6rem; margin: 0.35rem 0 0.6rem; }
     .slide-grid a { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--border-light); transition: transform 0.15s ease, box-shadow 0.15s ease; }
     .slide-grid a:hover, .slide-grid a:focus-visible { transform: translateY(-2px); box-shadow: 0 4px 14px rgba(0,0,0,0.18); }
@@ -70,96 +188,6 @@
     .lightbox__prev { left: 1rem; top: 50%; transform: translateY(-50%); }
     .lightbox__next { right: 1rem; top: 50%; transform: translateY(-50%); }
     .lightbox__count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.8); font-size: 0.9rem; }
-    .demo-video { display: block; width: 100%; height: auto; margin: 0.35rem 0 1.25rem; border-radius: 8px; background: #000; }
-    .page-header__text { flex: 1; min-width: 0; }
-    @media (max-width: 640px) {
-      .page-header .avatar { width: 170px; height: 170px; }
-      .page-header__text { align-self: stretch; }
-    }
-    .page-header {
-      margin-top: var(--nav-height);
-      padding: clamp(64px, 8vh, 96px) 2rem clamp(32px, 4vh, 48px);
-    }
-
-    .card {
-      background: var(--bg);
-      border: 1px solid var(--border-light);
-      border-radius: 6px;
-      padding: 1.5rem;
-      margin-top: 1.5rem;
-    }
-
-    .card h3 {
-      font-family: var(--font-body);
-      font-size: 1.15rem;
-      font-weight: 600;
-      color: var(--text);
-      line-height: 1.35;
-      margin-top: 1.25rem;
-    }
-
-    .card h3:first-child {
-      margin-top: 0;
-    }
-
-    .card p {
-      margin-top: 0.35rem;
-    }
-
-    .card p:first-child {
-      margin-top: 0;
-    }
-
-    .card p + p {
-      margin-top: 0.75rem;
-    }
-
-    .card ol,
-    .card ul {
-      padding-left: 1.4rem;
-      margin-top: 0.35rem;
-    }
-
-    .card ol:first-child {
-      margin-top: 0;
-    }
-
-    .card li {
-      margin-bottom: 0.6rem;
-    }
-
-    .card li:last-child {
-      margin-bottom: 0;
-    }
-
-    .ple {
-      display: grid;
-      grid-template-columns: max-content 1fr;
-      gap: 0.6rem 1.5rem;
-    }
-
-    .ple dt {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding-top: 0.15rem;
-    }
-
-    @media (max-width: 640px) {
-      .page-header .hero__tags {
-        justify-content: flex-start;
-      }
-
-      .ple {
-        grid-template-columns: 1fr;
-        gap: 0.1rem;
-      }
-
-      .ple dd {
-        margin-bottom: 0.75rem;
-      }
-    }
   </style>
 
   <!-- Favicon -->
@@ -178,16 +206,10 @@
       </button>
       <ul class="nav__links" id="nav-links">
         <li><a href="#philosophy">Philosophy</a></li>
-        <li><a href="#pck">PCK</a></li>
-        <li><a href="#ple">Learning Environment</a></li>
-        <li><a href="#goals">Goals</a></li>
-        <li><a href="#design">Course Design</a></li>
-        <li><a href="#syllabus">Syllabus Review</a></li>
-        <li><a href="#demo">Demo</a></li>
-        <li><a href="#discussion">Discussion</a></li>
-        <li><a href="#best-worst">Best/Worst</a></li>
-        <li><a href="#clt">CLT</a></li>
-        <li><a href="#diy-eval">Mid-Term Eval</a></li>
+        <li><a href="#demo">Teaching Demo</a></li>
+        <li><a href="#algorithms">Algorithms</a></li>
+        <li><a href="#physics-ai">Physics-Informed AI</a></li>
+        <li><a href="#development">Development</a></li>
       </ul>
     </div>
   </nav>
@@ -203,27 +225,34 @@
       </div>
       <div class="page-header__text">
       <h1 class="hero__name">Teaching Portfolio</h1>
-      <p class="hero__role">Yilong Dai · AHE 603, Fall 2026 · The University of Alabama</p>
+      <p class="hero__role">Yilong Dai · PhD Student in Computer Science · The University of Alabama</p>
       <div class="hero__divider"></div>
       <div class="hero__bio">
-        <p>I am a second-year PhD student in Computer Science at the University of Alabama, advised by <a href="https://runlongyu.github.io/" target="_blank" rel="noopener">Prof. Runlong Yu</a>. My research focuses on <strong>AI for Science</strong>. As a teacher, I am most interested in <strong>algorithms</strong>: helping students reason from first principles, turn real-life problems into computational ones, and build intuition with visualizations and demos.</p>
+        <p>This portfolio shows how I teach computer science: my teaching philosophy, a recorded teaching demonstration, and two courses I am ready to teach, an undergraduate course in <strong>Algorithms</strong> and a graduate course in <strong>Physics-Informed AI</strong> that grows out of my research.</p>
+        <p>I am a second-year PhD student advised by <a href="https://runlongyu.github.io/" target="_blank" rel="noopener">Prof. Runlong Yu</a>. My research is in <strong>AI for Science</strong>: physics-informed neural networks, neural operators, and generative models for solving PDEs and simulating turbulence. As a teacher, I help students reason from first principles, turn real problems into computational ones, and build intuition with visualizations and demos.</p>
         <p>More about me on my <a href="../">homepage</a>, or reach me at <a href="mailto:ydai17@ua.edu">ydai17@ua.edu</a>.</p>
       </div>
       <div class="hero__tags">
         <span class="tag">Algorithms</span>
+        <span class="tag">Physics-Informed AI</span>
         <span class="tag">First Principles</span>
-        <span class="tag">Greedy &amp; DP</span>
         <span class="tag">Visual Learning</span>
       </div>
       </div>
      </div>
+
+      <div class="glance">
+        <a href="#demo"><i class="fas fa-circle-play" aria-hidden="true"></i><div><strong>Teaching Demonstration</strong><span>A 10-minute recorded class with slides</span></div></a>
+        <a href="#algorithms"><i class="fas fa-diagram-project" aria-hidden="true"></i><div><strong>Algorithms</strong><span>Undergraduate · course design and classroom activities</span></div></a>
+        <a href="#physics-ai"><i class="fas fa-atom" aria-hidden="true"></i><div><strong>Physics-Informed AI</strong><span>Graduate · a complete sample syllabus</span></div></a>
+      </div>
     </div>
   </section>
 
   <!-- Teaching Philosophy -->
-  <section class="section section--alt" id="philosophy">
+  <section class="section section--alt" id="philosophy" data-nav="philosophy">
     <div class="section__inner">
-      <h2 class="section__title">Teaching Philosophy Statement</h2>
+      <h2 class="section__title">Teaching Philosophy</h2>
       <div class="card">
         <ol>
           <li>I believe students learn best when they are taught the latest knowledge, moving from the high-level picture down to the details, and when they are given a playground, or multiple approaches beyond words alone, to understand and practice what they learn. For example, when teaching a difficult concept, I start with visualizations and demos.</li>
@@ -236,102 +265,11 @@
     </div>
   </section>
 
-  <!-- PCK -->
-  <section class="section" id="pck">
-    <div class="section__inner">
-      <h2 class="section__title">Developing Pedagogical Content Knowledge (PCK)</h2>
-      <div class="card">
-        <h3>How I learn to teach</h3>
-        <p>I learn how to teach by observing how my previous instructors taught their students, as well as how excellent presenters speak at conferences, and by imagining how I would want an instructor to teach me if I were a student.</p>
-        <h3>How it helps me develop PCK</h3>
-        <p>It lets me learn from their experience: how they interact with people from different backgrounds, and how they present difficult material and make it easier to learn.</p>
-        <h3>How I can continue to develop my PCK</h3>
-        <p>I will keep learning state-of-the-art methods, technology, and research, keep communicating with other great teachers, and attend conferences.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Personal Learning Environment -->
-  <section class="section section--alt" id="ple">
-    <div class="section__inner">
-      <h2 class="section__title">Personal Learning Environment</h2>
-      <div class="card">
-        <dl class="ple">
-          <dt>People</dt><dd>Dr. Carver, Dr. Runlong Yu, Dr. Claire</dd>
-          <dt>Journals</dt><dd><i>College Teaching</i>, <i>Journal on Excellence in College Teaching</i>, <i>Journal of the Scholarship of Teaching and Learning</i>, IEEE journals</dd>
-          <dt>Conferences</dt><dd>Lilly Conference on College Teaching, The Teaching Professor Conference, IEEE conferences</dd>
-          <dt>Books</dt><dd>McKeachie, <i>McKeachie’s Teaching Tips</i>; Zakrajsek, <i>The New Science of Learning</i>; Ambrose et al., <i>How Learning Works</i></dd>
-          <dt>Tools</dt><dd>UATA, CrossAcademic, ChatGPT</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- Learning Goals -->
-  <section class="section" id="goals">
-    <div class="section__inner">
-      <h2 class="section__title">Learning Goals, Objectives &amp; Outcomes</h2>
-      <p class="section__subtitle">Course: Algorithms</p>
-      <div class="card">
-        <h3>Goal</h3>
-        <p>Solve real-life problems using algorithmic thinking: starting from first principles, students learn to turn problems described in natural language into well-defined computational problems and to design efficient algorithms that solve them.</p>
-        <h3>Objectives</h3>
-        <ol>
-          <li>Introduce greedy algorithms through intuitive real-life examples, including cases where the greedy choice fails, so that students learn to question their first intuition.</li>
-          <li>Guide students from greedy algorithms to dynamic programming using the most representative DP problems, building the mindset of identifying repeated subproblems.</li>
-        </ol>
-        <h3>Outcomes</h3>
-        <ol>
-          <li>Given a real-life problem described in natural language, students will be able to formulate it as a computational problem (inputs, outputs, and constraints) and justify whether a greedy strategy gives an optimal solution, providing a counterexample when it does not.</li>
-          <li>Students will be able to identify the repeated subproblems in a problem, define a DP recurrence, implement the solution, and analyze its time and space complexity.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- Course Design -->
-  <section class="section section--alt" id="design">
-    <div class="section__inner">
-      <h2 class="section__title">Course Design</h2>
-      <p class="section__subtitle">Course: Algorithms</p>
-      <div class="card">
-        <ol>
-          <li>Start from first principles: real-life problems described in natural language.</li>
-          <li>Begin with the most straightforward but tricky algorithms, such as greedy algorithms, to spark students’ interest.</li>
-          <li>Go deeper into dynamic programming (DP), which can also be a very engaging topic. Identifying repeated subproblems is the most interesting, important, and difficult mindset for CS students to develop.</li>
-          <li>Start with the most representative DP problems.</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- Syllabus Review -->
-  <section class="section" id="syllabus">
-    <div class="section__inner">
-      <h2 class="section__title">Syllabus Review</h2>
-      <p class="section__subtitle">Reviewed: <a href="https://www.course-catalog.com/pccc/public/assets/uploads/CIS_108_Programming_Fundamentals_Standard_Syllabus_2024-25.pdf" target="_blank" rel="noopener">CIS 108 Programming Fundamentals, Standard Syllabus 2024–25</a> (Passaic County Community College)</p>
-      <div class="card">
-        <h3>What does the syllabus value?</h3>
-        <p>It values content coverage and rules. Most of the document is a chapter-by-chapter list of Python topics and a set of policies. It says very little about why students should learn programming, what motivates each topic, or who the instructor is and how to reach them.</p>
-        <h3>How are students expected to spend their time?</h3>
-        <p>Students spend 3 lecture hours per week in class and are expected to complete about 6 more hours of work outside class each week, so roughly 9 hours per week. All projects are done outside class, and there are no lab hours, even though lab projects are 30% of the grade.</p>
-        <h3>What behavior is rewarded?</h3>
-        <p>Tests, quizzes, and the final exam together count for 65% of the grade, lab projects for 30%, and attendance and activities for only 5%. This mainly rewards individual performance on timed exams, rather than building programs, explaining ideas, or collaborating.</p>
-        <h3>Are the goals aligned with the assessments?</h3>
-        <p>Only partially. The early outcomes (algorithms, selection, loops, strings, and lists) match the weekly schedule. However, outcomes 5–8 (classes and objects, documentation, graphics and image processing, and GUIs) never appear in the schedule, which ends with lists and text files. The schedule also says a final project is due in week 15, but there is no final project in the grading breakdown.</p>
-        <h3>What might make students anxious?</h3>
-        <p>Missed exams cannot be made up after the exam date, and make-ups require prior notification and original documentation. Students must earn a C or better to move on to CIS 160 and CIS 165, but no grade scale is given. There are no office hours, instructor contact information, or late-work policy, and the schedule is “subject to change.” A beginner reading this would know the penalties but not where to get help.</p>
-        <h3>What are the key sections, and what is missing?</h3>
-        <p>The key sections are the course learning outcomes, the grading breakdown, the weekly schedule, the make-up exam policy, and the accessibility accommodations. If I revised this syllabus, I would add a short motivation for the course, instructor contact information and office hours, a grade scale, a late-work policy, a policy on AI tools like ChatGPT, and support resources such as tutoring and the open lab. I would also update the 2013 textbook and align the schedule and the assessments with every stated outcome.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- Teaching Demonstration -->
-  <section class="section section--alt" id="demo">
+  <section class="section" id="demo" data-nav="demo">
     <div class="section__inner">
       <h2 class="section__title">Teaching Demonstration</h2>
-      <p class="section__subtitle">Topic: Implementing Collaborative Learning (<em>Engaged Teaching</em>, Chapter 12) · AHE 603 · November 3, 2026</p>
+      <p class="section__subtitle">Topic: Implementing Collaborative Learning · a 10-minute teaching demonstration · November 3, 2026</p>
       <div class="card">
         <h3>Recording</h3>
         <video class="demo-video" controls preload="metadata" playsinline poster="media/teaching-demo-poster.jpg">
@@ -365,11 +303,71 @@
     </div>
   </section>
 
-  <!-- Discussion Protocol -->
-  <section class="section" id="discussion">
+  <!-- ============ Course I: Algorithms ============ -->
+  <section class="part" id="algorithms" data-nav="algorithms">
     <div class="section__inner">
-      <h2 class="section__title">Discussion Protocol</h2>
-      <p class="section__subtitle">Course: Algorithms</p>
+      <p class="part__eyebrow">Course I · Undergraduate</p>
+      <h2 class="part__title">Algorithms</h2>
+      <p class="part__lead">Students learn to solve real-life problems with algorithmic thinking: starting from first principles, they turn problems described in natural language into well-defined computational problems and design efficient algorithms that solve them.</p>
+      <div class="hero__tags">
+        <span class="tag">Greedy algorithms</span>
+        <span class="tag">Dynamic programming</span>
+        <span class="tag">Complexity analysis</span>
+        <span class="tag">Algorithms in the age of AI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Course Design -->
+  <section class="section" id="design" data-nav="algorithms">
+    <div class="section__inner">
+      <h2 class="section__title">Course Design</h2>
+      <div class="card">
+        <h3>Course roadmap</h3>
+        <ol class="roadmap">
+          <li><strong>Real-life problem</strong><span>Described in natural language</span></li>
+          <li><strong>Computational problem</strong><span>Inputs, outputs, and constraints</span></li>
+          <li><strong>Greedy algorithms</strong><span>Start from the first intuition</span></li>
+          <li class="is-warning"><strong>Counterexample</strong><span>When the greedy choice fails, question the intuition</span></li>
+          <li><strong>Dynamic programming</strong><span>Identify repeated subproblems</span></li>
+          <li><strong>Complexity analysis</strong><span>Time and space</span></li>
+        </ol>
+        <h3>Design principles</h3>
+        <ol>
+          <li>Start from first principles: real-life problems described in natural language.</li>
+          <li>Begin with the most straightforward but tricky algorithms, such as greedy algorithms, to spark students’ interest.</li>
+          <li>Go deeper into dynamic programming (DP), which can also be a very engaging topic. Identifying repeated subproblems is the most interesting, important, and difficult mindset for CS students to develop.</li>
+          <li>Start with the most representative DP problems.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Learning Goals -->
+  <section class="section section--alt" id="goals" data-nav="algorithms">
+    <div class="section__inner">
+      <h2 class="section__title">Learning Goals, Objectives &amp; Outcomes</h2>
+      <div class="card">
+        <h3>Goal</h3>
+        <p>Solve real-life problems using algorithmic thinking: starting from first principles, students learn to turn problems described in natural language into well-defined computational problems and to design efficient algorithms that solve them.</p>
+        <h3>Objectives</h3>
+        <ol>
+          <li>Introduce greedy algorithms through intuitive real-life examples, including cases where the greedy choice fails, so that students learn to question their first intuition.</li>
+          <li>Guide students from greedy algorithms to dynamic programming using the most representative DP problems, building the mindset of identifying repeated subproblems.</li>
+        </ol>
+        <h3>Outcomes</h3>
+        <ol>
+          <li>Given a real-life problem described in natural language, students will be able to formulate it as a computational problem (inputs, outputs, and constraints) and justify whether a greedy strategy gives an optimal solution, providing a counterexample when it does not.</li>
+          <li>Students will be able to identify the repeated subproblems in a problem, define a DP recurrence, implement the solution, and analyze its time and space complexity.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Discussion Protocol -->
+  <section class="section" id="discussion" data-nav="algorithms">
+    <div class="section__inner">
+      <h2 class="section__title">Class Discussion: Algorithms in the Age of AI</h2>
       <div class="card">
         <h3>Discussion question</h3>
         <p>In the age of AI, do we still need to write algorithms by hand?</p>
@@ -402,25 +400,10 @@
     </div>
   </section>
 
-  <!-- Best of Times / Worst of Times -->
-  <section class="section section--alt" id="best-worst">
+  <!-- Collaborative Learning Activity -->
+  <section class="section section--alt" id="clt" data-nav="algorithms">
     <div class="section__inner">
-      <h2 class="section__title">Best of Times/Worst of Times</h2>
-      <p class="section__subtitle">My experience with collaborative learning</p>
-      <div class="card">
-        <h3>The best of times</h3>
-        <p>In my experience, good collaborative learning starts with a good task, with a grading scheme the teacher has designed carefully. It does not overlook any individual’s effort, and it also takes the teamwork itself into account. Second, the work is very meaningful and valuable. This matters even more in the age of AI. Many small tasks no longer need to be done by teammates and can be handed directly to an agent, so the purpose of teamwork becomes more critical. We need to keep finding the real value of doing teamwork projects in this era.</p>
-        <h3>The worst of times</h3>
-        <p>For me, bad collaborative learning is, first, when team members can slack off freely. Second, when the task is so simple that one person could complete it alone, so the division of work in the team feels forced.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Collaborative Learning Technique Template -->
-  <section class="section" id="clt">
-    <div class="section__inner">
-      <h2 class="section__title">Collaborative Learning Technique Template</h2>
-      <p class="section__subtitle">Course: Algorithms</p>
+      <h2 class="section__title">Collaborative Learning Activity</h2>
       <div class="card">
         <h3>Group size</h3>
         <p>Three students.</p>
@@ -435,10 +418,9 @@
   </section>
 
   <!-- DIY Mid-Term Teaching Evaluation -->
-  <section class="section section--alt" id="diy-eval">
+  <section class="section" id="diy-eval" data-nav="algorithms">
     <div class="section__inner">
-      <h2 class="section__title">DIY Mid-Term Teaching Evaluation</h2>
-      <p class="section__subtitle">Course: Algorithms</p>
+      <h2 class="section__title">Mid-Term Teaching Evaluation</h2>
       <div class="card">
         <h3>Questions</h3>
         <ol>
@@ -451,6 +433,270 @@
         </ol>
         <h3>How I will respond</h3>
         <p>For example, I will add more examples, adjust the pace, and explain the difficult parts in more depth.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Course II: Physics-Informed AI ============ -->
+  <section class="part" id="physics-ai" data-nav="physics-ai">
+    <div class="section__inner">
+      <p class="part__eyebrow">Course II · Graduate · Sample syllabus</p>
+      <h2 class="part__title">Physics-Informed AI</h2>
+      <p class="part__lead">Neural networks now simulate fluids, weather, and materials far faster than classical solvers. But a model that fits the data can still break the laws of physics. This course starts from first principles, with conservation laws and partial differential equations (PDEs), and builds up to current methods: physics-informed neural networks, neural operators, generative and foundation models for PDEs, and AI agents for scientific computing. Throughout, we ask one question: <strong>how do we know a model is physically right?</strong></p>
+      <div class="hero__tags">
+        <span class="tag">CS 6XX · 3 credit hours</span>
+        <span class="tag">15 weeks</span>
+        <span class="tag">Project-based</span>
+        <span class="tag">AI welcome · exams in person</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Overview -->
+  <section class="section" id="pai-overview" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">Course Overview</h2>
+      <div class="card">
+        <h3>Who this course is for</h3>
+        <p>Graduate students in computer science, engineering, physics, and applied mathematics who want to use machine learning on physical systems.</p>
+        <h3>Prerequisites</h3>
+        <p>An introductory machine learning or deep learning course; programming in Python (PyTorch preferred); calculus and linear algebra. Experience with PDEs is helpful but not required: we build what we need from first principles.</p>
+        <h3>How each class works</h3>
+        <p>Every class moves from the big picture down to the details: a real phenomenon and a visualization, then the high-level idea, then the math, then a live notebook demo. Each week ends with a <strong>playground lab</strong>, where students change the physics, the data, or the model and see what breaks.</p>
+        <h3>Why I teach it this way</h3>
+        <p>This structure follows my teaching philosophy: the latest knowledge, taught from the high level down, with a playground to practice in. It also follows my own research path. Several of the later topics, such as flow matching for turbulence, long-rollout stability, and turbulence benchmarks, come directly from my work, so students see how open research questions are found and attacked.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section class="section section--alt" id="pai-outcomes" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">Learning Outcomes</h2>
+      <div class="card">
+        <p>By the end of the course, students will be able to:</p>
+        <ol>
+          <li><strong>Formulate</strong> a physical problem as a learning problem: governing equations, inputs and outputs, constraints, and data.</li>
+          <li><strong>Implement and compare</strong> physics-informed neural networks, neural operators, and generative surrogates on benchmark PDEs.</li>
+          <li><strong>Evaluate</strong> models with physics-aware metrics, such as conservation, energy spectra, and long-rollout stability, not only pointwise error.</li>
+          <li><strong>Read, critique, and present</strong> current research in scientific machine learning.</li>
+          <li><strong>Plan and carry out</strong> a team research project, and communicate its results in a report and a talk.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Schedule -->
+  <section class="section" id="pai-schedule" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">Course Roadmap &amp; Schedule</h2>
+      <div class="card">
+        <h3>Six modules over 15 weeks</h3>
+        <div class="cline" role="img" aria-label="Course timeline: Module 1 Foundations, weeks 1 to 3; Module 2 Physics in the loss, weeks 4 to 5; Module 3 Learning operators, weeks 6 to 8; Module 4 Generative and foundation models, weeks 9 to 11; Module 5 Turbulence and evaluation, weeks 12 to 13; Module 6 Agents and projects, weeks 14 to 15.">
+          <div class="cline__week">1</div><div class="cline__week">2</div><div class="cline__week">3</div><div class="cline__week">4</div><div class="cline__week">5</div><div class="cline__week">6</div><div class="cline__week">7</div><div class="cline__week">8</div><div class="cline__week">9</div><div class="cline__week">10</div><div class="cline__week">11</div><div class="cline__week">12</div><div class="cline__week">13</div><div class="cline__week">14</div><div class="cline__week">15</div>
+          <div class="cline__module" style="grid-column: 1 / span 3"><small>M1 · Weeks 1–3</small>Foundations</div>
+          <div class="cline__module alt" style="grid-column: 4 / span 2"><small>M2 · Weeks 4–5</small>Physics in the loss</div>
+          <div class="cline__module" style="grid-column: 6 / span 3"><small>M3 · Weeks 6–8</small>Learning operators</div>
+          <div class="cline__module alt" style="grid-column: 9 / span 3"><small>M4 · Weeks 9–11</small>Generative &amp; foundation models</div>
+          <div class="cline__module" style="grid-column: 12 / span 2"><small>M5 · Weeks 12–13</small>Turbulence &amp; evaluation</div>
+          <div class="cline__module alt" style="grid-column: 14 / span 2"><small>M6 · Weeks 14–15</small>Agents &amp; projects</div>
+          <div class="cline__mark" style="grid-column: 7"><i class="fas fa-flag"></i>Proposal</div>
+          <div class="cline__mark" style="grid-column: 8"><i class="fas fa-pen"></i>Midterm</div>
+          <div class="cline__mark" style="grid-column: 11"><i class="fas fa-flag"></i>Checkpoint</div>
+          <div class="cline__mark" style="grid-column: 15"><i class="fas fa-flag-checkered"></i>Talks</div>
+        </div>
+
+        <h3>Weekly schedule</h3>
+        <div class="table-wrap">
+        <table class="schedule">
+          <thead><tr><th>Week</th><th>Topic</th><th>Lab / milestone</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span class="mod">M1 Foundations</span>Why physics and AI? Conservation laws and PDEs from first principles. Class discussion: do we still need numerical solvers in the age of AI?</td><td>Lab 0: visualize the heat and Burgers’ equations</td></tr>
+            <tr><td>2</td><td>Classical numerical solvers: finite differences, stability, and cost</td><td>Lab 1: write a 1D solver and generate training data</td></tr>
+            <tr><td>3</td><td>Deep learning for physical fields: MLPs, CNNs, and Transformers on grids</td><td>Lab 2: a data-only surrogate, and where it fails</td></tr>
+            <tr><td>4</td><td><span class="mod">M2 Physics in the loss</span>Physics-informed neural networks (PINNs)</td><td>Lab 3: a PINN for Burgers’ equation</td></tr>
+            <tr><td>5</td><td>When PINNs fail: stiffness, spectral bias, and loss balancing</td><td>Paper critiques begin</td></tr>
+            <tr><td>6</td><td><span class="mod">M3 Learning operators</span>Neural operators: DeepONet and the Fourier Neural Operator</td><td>Lab 4: train an FNO</td></tr>
+            <tr class="is-milestone"><td>7</td><td>Physics and data together: a unifying view of PINNs and neural operators</td><td><strong>Project proposal due</strong> · mid-semester feedback</td></tr>
+            <tr class="is-milestone"><td>8</td><td>Review</td><td><strong>In-person midterm exam</strong></td></tr>
+            <tr><td>9</td><td><span class="mod">M4 Generative &amp; foundation models</span>Generative models for physics: diffusion and flow matching</td><td>Lab 5: refine a coarse simulation with flow matching</td></tr>
+            <tr><td>10</td><td>Latent and multi-resolution models: compression and resolution transfer</td><td>Lab 6: train at one resolution, test at another</td></tr>
+            <tr class="is-milestone"><td>11</td><td>Foundation models for PDEs: pretraining, fine-tuning, and adapting pretrained video models</td><td><strong>Project checkpoint</strong></td></tr>
+            <tr><td>12</td><td><span class="mod">M5 Turbulence &amp; evaluation</span>Turbulence and long rollouts: error growth and staying on the attractor</td><td>Lab 7: roll a surrogate forward and watch it drift</td></tr>
+            <tr><td>13</td><td>Evaluation that respects physics: energy spectra, conservation, and benchmarks</td><td>Project work session</td></tr>
+            <tr><td>14</td><td><span class="mod">M6 Agents &amp; projects</span>AI agents and humans in the loop for scientific computing</td><td>Project work session</td></tr>
+            <tr class="is-milestone"><td>15</td><td>Final project presentations</td><td><strong>Team talks</strong></td></tr>
+            <tr class="is-milestone"><td>Finals</td><td>In-person final exam</td><td><strong>Final report and code due</strong></td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h3>Selected readings</h3>
+        <ul>
+          <li>Karniadakis et al. (2021). Physics-informed machine learning. <em>Nature Reviews Physics</em>.</li>
+          <li>Raissi, Perdikaris &amp; Karniadakis (2019). Physics-informed neural networks. <em>Journal of Computational Physics</em>.</li>
+          <li>Lu et al. (2021). Learning nonlinear operators via DeepONet. <em>Nature Machine Intelligence</em>.</li>
+          <li>Li et al. (2021). Fourier Neural Operator for parametric partial differential equations. <em>ICLR</em>.</li>
+          <li>Lipman et al. (2023). Flow matching for generative modeling. <em>ICLR</em>.</li>
+          <li>From my own research: Dai et al., <em>Learning PDE Solvers with Physics and Data</em> (IJCAI 2026); <em>FlowRefiner</em> (SDM 2026); <em>Physics-Preserving Latent Compression for Zero-Shot Resolution Transfer in 3D Turbulence</em> (ICDM 2026); <em>PhysDial</em> (2026); <em>Staying on the Attractor</em> (2026); <em>TIDE</em> turbulence benchmark (KDD 2027).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assessment -->
+  <section class="section section--alt" id="pai-assessment" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">Assessment</h2>
+      <div class="card">
+        <div class="weights" role="img" aria-label="Grade weights: course project 45 percent, labs 20 percent, in-person exams 25 percent, paper critique and discussion 10 percent.">
+          <div class="w-project" style="width:45%">Project 45%</div>
+          <div class="w-labs" style="width:20%">Labs 20%</div>
+          <div class="w-exam" style="width:25%">Exams 25%</div>
+          <div class="w-critique" style="width:10%">10%</div>
+        </div>
+        <ul class="legend">
+          <li class="l-project"><strong>Course project · 45%</strong><span>Team of three. Proposal 5%, checkpoint 10%, final talk 10%, final report and code 20%.</span></li>
+          <li class="l-labs"><strong>Playground labs · 20%</strong><span>Eight individual notebooks, graded on completion and a short reflection.</span></li>
+          <li class="l-exam"><strong>In-person exams · 25%</strong><span>Midterm 10%, final 15%. On paper, no AI tools.</span></li>
+          <li class="l-critique"><strong>Paper critique &amp; discussion · 10%</strong><span>Lead one paper discussion and write two short critiques.</span></li>
+        </ul>
+        <h3>Why projects count the most</h3>
+        <p>Project work (labs plus the course project) makes up 65% of the grade. Research skills, such as framing a problem, choosing a method, and judging whether a result is physically right, show up in projects far more than in timed exams. The exams check the core understanding that students need in order to guide AI tools and to step in when those tools get it wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project -->
+  <section class="section" id="pai-project" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">Course Project</h2>
+      <div class="card">
+        <h3>The task</h3>
+        <p>Each team reproduces a recent method on a public PDE or turbulence benchmark, then extends it in one direction: new physics, a new evaluation, or a new model. The task is meaningful and open-ended, and too large for one person to finish alone.</p>
+        <h3>Teams</h3>
+        <p>Teams of three, formed by me. Each team mixes backgrounds (for example, computer science, engineering, and physics), and I do not put friends in the same team. Each member owns one part (data and solver, model, or evaluation) and reviews the others’ work.</p>
+        <h3>Individual accountability</h3>
+        <p>Every member submits a short contribution statement and a peer evaluation, and answers questions individually during the final talk. Each student’s project grade combines the team’s result with their own part, so no one can coast on the team.</p>
+        <h3>Milestones</h3>
+        <ul>
+          <li><strong>Week 7:</strong> proposal: the problem, the baseline, and the planned extension.</li>
+          <li><strong>Week 11:</strong> checkpoint: the baseline reproduced, with first results.</li>
+          <li><strong>Week 15:</strong> team talk with individual Q&amp;A.</li>
+          <li><strong>Finals week:</strong> final report and code.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI policy -->
+  <section class="section section--alt" id="pai-ai-policy" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">AI Policy</h2>
+      <div class="card">
+        <h3>AI is welcome in this course</h3>
+        <p>For labs and the project, students may use AI tools, such as coding assistants and chat models, for coding, debugging, literature search, and writing. Two rules apply:</p>
+        <ol>
+          <li><strong>You own every result you submit.</strong> You must be able to explain and verify it.</li>
+          <li><strong>Say how you used AI.</strong> Add a short note to each submission: which tools, and for what.</li>
+        </ol>
+        <h3>Exams are in person, without AI</h3>
+        <p>The midterm and the final are taken in the classroom, on paper, with no AI tools or internet. Online exams cannot control AI use, so I keep exams in person. They check what AI cannot do for you: understanding a problem well enough to guide an AI agent, and to step in when it cannot move forward on its own.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Policies -->
+  <section class="section" id="pai-policies" data-nav="physics-ai">
+    <div class="section__inner">
+      <h2 class="section__title">Course Policies</h2>
+      <div class="card">
+        <h3>Flex days</h3>
+        <p>Each student has three flex days to use on labs, with no explanation needed. Graduate school is demanding, and I would rather students rest than burn out.</p>
+        <h3>Mid-semester feedback</h3>
+        <p>In week 7, students fill out a short anonymous survey about pace, difficulty, and what needs review, adapted from my <a href="#diy-eval">mid-term teaching evaluation</a>. I share the results with the class and say what I will change.</p>
+        <h3>Office hours and support</h3>
+        <p>Two office hours each week, plus appointments. If you are struggling with the course or with anything else, come talk to me; I will help you find the right campus resources.</p>
+        <h3>Accessibility and academic integrity</h3>
+        <p>Students with accommodations should contact me early in the semester. All work follows the university’s academic integrity policy, together with the AI policy above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ Professional Development ============ -->
+  <section class="part" id="development" data-nav="development">
+    <div class="section__inner">
+      <p class="part__eyebrow">Growing as a teacher</p>
+      <h2 class="part__title">Professional Development</h2>
+      <p class="part__lead">How I learn to teach, where I keep learning, and what I have learned from my own experience as a student and from reviewing other courses.</p>
+    </div>
+  </section>
+
+  <!-- PCK -->
+  <section class="section" id="pck" data-nav="development">
+    <div class="section__inner">
+      <h2 class="section__title">Developing Pedagogical Content Knowledge (PCK)</h2>
+      <div class="card">
+        <h3>How I learn to teach</h3>
+        <p>I learn how to teach by observing how my previous instructors taught their students, as well as how excellent presenters speak at conferences, and by imagining how I would want an instructor to teach me if I were a student.</p>
+        <h3>How it helps me develop PCK</h3>
+        <p>It lets me learn from their experience: how they interact with people from different backgrounds, and how they present difficult material and make it easier to learn.</p>
+        <h3>How I can continue to develop my PCK</h3>
+        <p>I will keep learning state-of-the-art methods, technology, and research, keep communicating with other great teachers, and attend conferences.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Personal Learning Environment -->
+  <section class="section section--alt" id="ple" data-nav="development">
+    <div class="section__inner">
+      <h2 class="section__title">Personal Learning Environment</h2>
+      <div class="card">
+        <div class="ple-grid">
+          <div><i class="fas fa-user-group" aria-hidden="true"></i><strong>People</strong><p>Dr. Carver, Dr. Runlong Yu, Dr. Claire</p></div>
+          <div><i class="fas fa-newspaper" aria-hidden="true"></i><strong>Journals</strong><p><i>College Teaching</i>, <i>Journal on Excellence in College Teaching</i>, <i>Journal of the Scholarship of Teaching and Learning</i>, IEEE journals</p></div>
+          <div><i class="fas fa-microphone-lines" aria-hidden="true"></i><strong>Conferences</strong><p>Lilly Conference on College Teaching, The Teaching Professor Conference, IEEE conferences</p></div>
+          <div><i class="fas fa-book-open" aria-hidden="true"></i><strong>Books</strong><p>McKeachie, <i>McKeachie’s Teaching Tips</i>; Zakrajsek, <i>The New Science of Learning</i>; Ambrose et al., <i>How Learning Works</i></p></div>
+          <div><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i><strong>Tools</strong><p>UATA, CrossAcademic, ChatGPT</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Best of Times / Worst of Times -->
+  <section class="section" id="best-worst" data-nav="development">
+    <div class="section__inner">
+      <h2 class="section__title">Best of Times/Worst of Times</h2>
+      <p class="section__subtitle">My experience with collaborative learning</p>
+      <div class="card">
+        <h3>The best of times</h3>
+        <p>In my experience, good collaborative learning starts with a good task, with a grading scheme the teacher has designed carefully. It does not overlook any individual’s effort, and it also takes the teamwork itself into account. Second, the work is very meaningful and valuable. This matters even more in the age of AI. Many small tasks no longer need to be done by teammates and can be handed directly to an agent, so the purpose of teamwork becomes more critical. We need to keep finding the real value of doing teamwork projects in this era.</p>
+        <h3>The worst of times</h3>
+        <p>For me, bad collaborative learning is, first, when team members can slack off freely. Second, when the task is so simple that one person could complete it alone, so the division of work in the team feels forced.</p>
+        <p class="note">These lessons shaped the <a href="#pai-project">course project</a> in my graduate course: a task too large for one person, and individual accountability inside every team.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Syllabus Review -->
+  <section class="section section--alt" id="syllabus" data-nav="development">
+    <div class="section__inner">
+      <h2 class="section__title">Syllabus Review</h2>
+      <p class="section__subtitle">Reviewed: <a href="https://www.course-catalog.com/pccc/public/assets/uploads/CIS_108_Programming_Fundamentals_Standard_Syllabus_2024-25.pdf" target="_blank" rel="noopener">CIS 108 Programming Fundamentals, Standard Syllabus 2024–25</a> (Passaic County Community College)</p>
+      <div class="card">
+        <h3>What does the syllabus value?</h3>
+        <p>It values content coverage and rules. Most of the document is a chapter-by-chapter list of Python topics and a set of policies. It says very little about why students should learn programming, what motivates each topic, or who the instructor is and how to reach them.</p>
+        <h3>How are students expected to spend their time?</h3>
+        <p>Students spend 3 lecture hours per week in class and are expected to complete about 6 more hours of work outside class each week, so roughly 9 hours per week. All projects are done outside class, and there are no lab hours, even though lab projects are 30% of the grade.</p>
+        <h3>What behavior is rewarded?</h3>
+        <p>Tests, quizzes, and the final exam together count for 65% of the grade, lab projects for 30%, and attendance and activities for only 5%. This mainly rewards individual performance on timed exams, rather than building programs, explaining ideas, or collaborating.</p>
+        <h3>Are the goals aligned with the assessments?</h3>
+        <p>Only partially. The early outcomes (algorithms, selection, loops, strings, and lists) match the weekly schedule. However, outcomes 5–8 (classes and objects, documentation, graphics and image processing, and GUIs) never appear in the schedule, which ends with lists and text files. The schedule also says a final project is due in week 15, but there is no final project in the grading breakdown.</p>
+        <h3>What might make students anxious?</h3>
+        <p>Missed exams cannot be made up after the exam date, and make-ups require prior notification and original documentation. Students must earn a C or better to move on to CIS 160 and CIS 165, but no grade scale is given. There are no office hours, instructor contact information, or late-work policy, and the schedule is “subject to change.” A beginner reading this would know the penalties but not where to get help.</p>
+        <h3>What are the key sections, and what is missing?</h3>
+        <p>The key sections are the course learning outcomes, the grading breakdown, the weekly schedule, the make-up exam policy, and the accessibility accommodations. If I revised this syllabus, I would add a short motivation for the course, instructor contact information and office hours, a grade scale, a late-work policy, a policy on AI tools like ChatGPT, and support resources such as tutoring and the open lab. I would also update the 2013 textbook and align the schedule and the assessments with every stated outcome.</p>
+        <p class="note">My own <a href="#physics-ai">graduate syllabus</a> applies this review: it states why the course matters, weights projects over exams, includes a clear AI policy and flex days, and aligns every outcome with a lab, the project, or an exam.</p>
       </div>
     </div>
   </section>
@@ -490,8 +736,8 @@
         });
       });
 
-      // Nav shadow and active link on scroll
-      const sections = document.querySelectorAll('section[id]');
+      // Nav shadow and active link on scroll (sections map to a nav group via data-nav)
+      const sections = document.querySelectorAll('section[data-nav]');
       const navLinks = links.querySelectorAll('a');
 
       window.addEventListener('scroll', () => {
@@ -500,7 +746,7 @@
         let current = '';
         sections.forEach(section => {
           if (window.scrollY >= section.offsetTop - 100) {
-            current = section.getAttribute('id');
+            current = section.dataset.nav;
           }
         });
         navLinks.forEach(link => {
