@@ -44,7 +44,7 @@
   {
     "title": "Learning PDE Solvers with Physics and Data: A Unifying View of Physics-Informed Neural Networks and Neural Operators",
     "authors": "Y Dai, S Chen, Z Wang, X Jia, Y Xie, V Kumar, R Yu",
-    "venue": "IJCAI 2026",
+    "venue": "IJCAI 2026 (Survey Track)",
     "venueType": "published",
     "year": 2026,
     "tags": ["Physics-Informed ML"],
@@ -69,7 +69,7 @@
   },
   {
     "title": "Language-Conditioned World Modeling for Visual Navigation",
-    "authors": "Y Dong, F Wu, Y Dai, L Kong, G Chen, X Zhu, Q Hu, T Wang, J Garnica, F Liu, S Huang, Q Dai, ZQ Cheng",
+    "authors": "Y Dong, F Wu, Y Dai, L Kong, G Chen, Y Sha, Q Hu, F Liu, S Huang, Q Dai, ZQ Cheng",
     "venue": "NeurIPS 2026 (Oral)",
     "venueType": "published",
     "year": 2026,
@@ -81,8 +81,8 @@
     "abstract": "We address language-conditioned visual navigation where an embodied agent must follow natural language instructions using only initial egocentric observations. We formulate this as open-loop trajectory prediction and create the LCVN Dataset containing 39,016 trajectories with 117,048 human-verified instructions. We develop two complementary model families: one combining a diffusion-based world model (LCVN-WM) with an actor-critic agent (LCVN-AC) operating in latent space, and another using an autoregressive multimodal architecture (LCVN-Uni) that predicts both actions and future observations."
   },
   {
-    "title": "StreetDesignAI: A Multi-Persona Evaluation System for Inclusive Infrastructure Design",
-    "authors": "Z Wang*, Y Dai*, D Lyu, M Nader, S Chen, W Ye, Z Ding, X Yan",
+    "title": "StreetDesignAI: Broadening Designer Perspectives Through Multi-Persona Evaluation of Cycling Infrastructure",
+    "authors": "Z Wang, Y Dai, D Lyu, M Nader, S Chen, W Ye, Z Ding, X Yan",
     "venue": "DIS 2026",
     "venueType": "published",
     "year": 2026,
@@ -154,8 +154,8 @@
   },
   {
     "title": "Large Language Model Agents in Finance: A Survey Bridging Research, Practice, and Real-World Deployment",
-    "authors": "Y Dong, F Wu, K Zhang, Y Dai, S Zhang, W Ye, S Chen, ZQ Cheng",
-    "venue": "EMNLP 2025",
+    "authors": "Y Dong*, F Wu*, K Zhang, Y Dai, S Zhang, W Ye, S Chen, ZQ Cheng",
+    "venue": "EMNLP 2025 (Findings)",
     "venueType": "published",
     "year": 2025,
     "tags": ["LLM"],
@@ -192,11 +192,11 @@
     "abstract": "Realistic visual renderings of street-design scenarios are essential for public engagement in active transportation planning. We introduce a multi-agent system that edits and redesigns bicycle facilities directly on real-world street-view imagery. The framework integrates lane localization, prompt optimization, design generation, and automated evaluation to synthesize realistic, contextually appropriate designs. Experiments across diverse urban scenarios demonstrate that the system can adapt to varying road geometries and environmental conditions, consistently yielding visually coherent and instruction-compliant results."
   },
   {
-    "title": "Govig: Goal-Conditioned Visual Navigation Instruction Generation",
-    "authors": "F Wu, Y Dong, ZQ Cheng, Y Dai, G Chen, H Wang, Q Dai, AG Hauptmann",
-    "venue": "arXiv",
-    "venueType": "preprint",
-    "year": 2025,
+    "title": "GoViG: Goal-Conditioned Visual Navigation Instruction Generation via Multimodal Reasoning",
+    "authors": "F Wu*, Y Dong*, Y Dai, G Chen, Q Wu, H Huang, H Wang, Q Dai, AG Hauptmann, ZQ Cheng",
+    "venue": "ACL 2026 (Findings)",
+    "venueType": "published",
+    "year": 2026,
     "tags": ["Computer Vision", "LLM"],
     "links": {
       "arxiv": "https://arxiv.org/abs/2508.09547"
